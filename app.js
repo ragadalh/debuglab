@@ -113,7 +113,7 @@
         <div class="phases">
           <div><span class="ph">Before</span><p>A 3-question <strong>pre-test</strong> on a short buggy program. It tells you where you start and is not a grade.</p></div>
           <div><span class="ph">During</span><p>Work each <strong>bug ticket</strong>: read the report, open the files in the workspace, find the cause, cite evidence, choose a fix and explain it.</p></div>
-          <div><span class="ph">After</span><p>Reflect on the strategies you used and see your score breakdown. A later milestone adds an unseen <strong>final challenge</strong> with no hints.</p></div>
+          <div><span class="ph">After</span><p>Take the unseen <strong>final challenge</strong> with no hints and one try per question. Then reflect on the strategies you used and see your score breakdown.</p></div>
         </div>
         <p class="muted small">Where things live: the <strong>technology</strong> is the workspace (files, console, preview, clickable evidence). The <strong>experience</strong> is the Before / During / After flow above. The <strong>assessments</strong> are embedded: the pre-test, the scored steps in every scenario, and the written explanation and reflection.</p>
       </details>
@@ -476,7 +476,7 @@
           <button class="sec" disabled=${running || code === orig} onClick=${onReset}>Reset line</button>
           ${runs >= 3 && html`<button class="sec" disabled=${running} onClick=${onReveal}>Show me a working fix</button>`}
         </div>
-        <p class="muted small">Your code runs on ${E.tests.length} sensor readings. Passing on the first run earns full credit, and each failed run costs a little. Typos and errors don't count as runs.</p>`}
+        <p class="muted small">Your code runs on ${E.tests.length} ${E.noun || "test cases"}. Passing on the first run earns full credit, and each failed run costs a little. Typos and errors don't count as runs.</p>`}
       ${fb && fb.error && html`<div class="fb no" role="status">${fb.text}</div>`}
       ${fb && fb.breakdown && html`<${Breakdown} key=${fb.key} b=${fb.breakdown} ok=${fb.ok} text=${fb.text} onWhy=${onWhy} openWhy=${fb.openWhy} revealed=${fb.revealed} />`}
       ${fb && fb.note && html`<p class="bd-next"><strong>Code review:</strong> ${fb.note}</p>`}

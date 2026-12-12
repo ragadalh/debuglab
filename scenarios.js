@@ -387,7 +387,7 @@ window.DEBUGLAB.scenarios = [
     fix: {
       prompt: "Edit line 2 of backend.js so the battery percentage is right, then run the tests.",
       edit: {
-        file: "backend", line: 2, fn: "processReading",
+        file: "backend", line: 2, fn: "processReading", noun: "sensor readings",
         solution: "  const pct = (raw.battery_mv / 1000) / 4.2 * 100;",
         show: (v) => (v && typeof v === "object" ? v.battery + "%, " + (v.low ? "low" : "not low") : "returned " + String(v)),
         columns: ["Reading", "Expected", "Your code returned", "Pass?"],
@@ -581,7 +581,7 @@ window.DEBUGLAB.scenarios = [
     fix: {
       prompt: "Edit line 2 of api.js so the products are read from the response, then run the tests.",
       edit: {
-        file: "api", line: 2, fn: "readProducts",
+        file: "api", line: 2, fn: "readProducts", noun: "API responses",
         solution: "  return json.data.items || [];",
         show: (v) => (Array.isArray(v) ? (v.length ? v.map((p) => (p && p.name) || "?").join(", ") : "empty list") : "returned " + JSON.stringify(v)),
         pass: (v, e) => Array.isArray(v) && v.map((p) => p && p.name).join("|") === e.join("|"),
@@ -717,7 +717,7 @@ window.DEBUGLAB.scenarios = [
     fix: {
       prompt: "Edit line 2 of OrderForm.js so the total is right, then run the tests.",
       edit: {
-        file: "code", line: 2, fn: "__run",
+        file: "code", line: 2, fn: "__run", noun: "orders",
 
         prelude: "var __inputs = {};\nvar document = { getElementById: function (id) { return { value: __inputs[id] }; } };",
         harness: "function __run(x) { __inputs = x; return orderTotal(); }",
